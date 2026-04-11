@@ -69,8 +69,7 @@ function eseguiEferma(messaggio, tempoAvvio, tempoStop) {
 //ex 8
 function contoAllaRovescia(n) {
     const id = setInterval(() => {
-        console.log(n)
-        n--
+        console.log(n--)
     }, 1000)
     setTimeout(() => {
         console.log("Tempo scaduto!")
@@ -80,7 +79,43 @@ function contoAllaRovescia(n) {
 //contoAllaRovescia(6)
 
 
+//ex 9
+function sequenzaOperazioni(operazioni, ms) {
+    let i = 0
+    const id = setInterval(() => {
+        operazioni[i++]()
+    }, ms)
+    setTimeout(() => {
+        clearInterval(id)
+    }, (operazioni.length + 0.5) * ms)
+}
+/*sequenzaOperazioni([
+  () => console.log("Operazione 1"),
+  () => console.log("Operazione 2"),
+  () => console.log("Operazione 3"),
+  () => console.log("Operazione 4")
+], 1000) 
+*/
 
+//ex 10
+function creaThrottler(funzione, intervallo) {
+    const inizio = Date.now()
+    let nrChiamate = 0
+    return () => {
+        const msTrascorsi = Date.now() - inizio
+        if(nrChiamate * intervallo <= msTrascorsi) {
+            funzione()
+            nrChiamate++
+        }
+    }
+}
+
+const throttledLog = creaThrottler(() => console.log("Eseguito!"), 2000);
+throttledLog(); // ✅ "Eseguito!"
+throttledLog(); // ❌ Ignorato (chiamato troppo presto)
+setTimeout(throttledLog, 2500); // ✅ "Eseguito!" (dopo 2.5 secondi)
+throttledLog(); // ❌ Ignorato (chiamato troppo presto)
+setTimeout(throttledLog, 4500);
 
 
 
